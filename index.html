@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+        background-color: aqua;
+        }
+
+        .container{
+        margin-left: 50px;
+        }
+
+        h1{
+            display: flex; 
+           
+        }
+         h1 img{
+            margin-left: 20px;
+            width: 100px;
+            max-width: 40px;
+            object-fit: cover;
+        }
+        button{
+      background-color: blueviolet;
+      border: 0;
+      outline: 0;
+      padding: 10px 15px 10px 15px;
+      border-radius: 20px;
+      color: aliceblue;
+      font-weight: bold;
+      
+
+        }
+
+        button img{
+             width: 100px;
+            max-width: 20px;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+        
+        .input-box {
+          width: 100%;
+          position: relative;
+          background-color: aliceblue;
+          max-width: 500px;
+          min-height: 100px;
+          color: black;
+          outline: none;
+          padding: 20px;
+          border-radius: 20px;
+        }
+       .input-box img{
+       width: 20px;
+       position: absolute;
+       bottom: 15px;
+       right: 15px;
+       cursor: pointer;
+       }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h1>Notes<img src="images/notes.png" alt=""></h1>
+        
+        <button class="btn"><img src="images/edit.png" alt="">Create note</button>
+
+        <div class="text-container">
+           <!-- <p class="input-box" contenteditable="true">
+       <img src="images/delete.png" alt="">
+            </p>-->
+        </div>
+        
+    </div>
+
+<script >
+    const notesContainer = document.querySelector(".text-container");
+const CreateBtn = document.querySelector(".btn");
+
+let notes = document.querySelectorAll(".input-box");
+
+function showNotes(){
+    notesContainer.innerHTML = localStorage.getItem("notes") || "";
+}
+showNotes();
+
+function updateStorage(){
+    localStorage.setItem("notes", notesContainer.innerHTML);
+}
+
+CreateBtn.addEventListener("click", () => {
+    let inputBox = document.createElement("p");
+    let img = document.createElement("img");
+
+    inputBox.className = "input-box";
+    inputBox.setAttribute("contenteditable", "true");  // ✅ fixed
+
+    img.src = "images/delete.png";
+
+    inputBox.appendChild(img);
+    notesContainer.appendChild(inputBox);
+
+    updateStorage();
+});
+
+notesContainer.addEventListener("click", function(e){
+    if(e.target.tagName === "IMG"){
+        e.target.parentElement.remove();
+        updateStorage();
+    }
+    else if(e.target.tagName === "P"){
+        notes = document.querySelectorAll(".input-box");
+        notes.forEach(nt =>{
+            nt.onkeyup = function(){
+                updateStorage();
+            }
+        })
+    }
+});
+
+document.addEventListener("keydown", event =>{
+    if(event.key === "Enter"){
+        document.execCommand("insertLineBreak");
+        event.preventDefault();
+    }
+});
+
+
+
+</script>
+
+</body>
+</html>
